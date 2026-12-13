@@ -1,6 +1,9 @@
 // Small progressive enhancements. Every page works without JavaScript.
 (function () {
   'use strict';
+  // Width of the desktop scrollbar, so full-width carousels match the visible page (CSS 100vw includes it).
+  var setSbw = function () { document.documentElement.style.setProperty('--sbw', (window.innerWidth - document.documentElement.clientWidth) + 'px'); };
+  setSbw(); window.addEventListener('resize', setSbw);
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var conn = navigator.connection || {};
   var slow = conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || '');
@@ -42,4 +45,14 @@
     });
     document.querySelectorAll('.review-marquee, .watch-marquee').forEach(function (m) { mq.observe(m); });
   }
+
+  // Phone order bar: appears once the hero (or the product's main section) has scrolled out of view.
+  var dock = document.querySelector('.dock');
+  var anchor = document.querySelector('.hero, .pv, .page-head');
+  if (dock && 'IntersectionObserver' in window) {
+    if (!anchor) dock.classList.add('is-shown');
+    else new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { dock.classList.toggle('is-shown', !e.isIntersecting); });
+    }).observe(anchor);
+  } else if (dock) dock.classList.add('is-shown');
 })();

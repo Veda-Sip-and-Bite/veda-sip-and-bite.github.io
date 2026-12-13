@@ -12,6 +12,7 @@
   // so the carousel stays smooth. The popup plays the full reel with sound.
   var MAX_PLAYING = 2, visible = new Set();
   var refresh = function () {
+    if (dialog && dialog.open) { buttons.forEach(function (b) { var v = b.querySelector('video'); if (!v.paused) v.pause(); }); return; }
     var mid = window.innerWidth / 2;
     var ranked = Array.from(visible).sort(function (a, b) {
       var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
@@ -41,7 +42,7 @@
       var p = big.play(); if (p && p.catch) p.catch(function () {});
     });
   });
-  if (dialog) dialog.addEventListener('close', function () { big.pause(); big.removeAttribute('src'); big.load(); });
+  if (dialog) dialog.addEventListener('close', function () { big.pause(); big.removeAttribute('src'); big.load(); refresh(); });
 
   // In the popup, the video controls show only while the pointer is over the video (or it has keyboard focus);
   // on touch screens a tap shows them for a few seconds.
