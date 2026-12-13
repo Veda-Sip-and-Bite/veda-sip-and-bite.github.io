@@ -154,9 +154,9 @@ p { margin: 0; text-wrap: pretty; }
 .choice span { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--paper); transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
 .choice input:checked + span { background: var(--pine); border-color: var(--pine); color: var(--oat); }
 .choice input:disabled { cursor: not-allowed; }
-.choice input:disabled + span, .finder:has([value=loose]:checked) .choice:has([value=tart], [value=warm]) span { opacity: 0.4; border-style: dashed; }
+.choice input:disabled + span, .finder:has([value=loose]:checked) .choice:has([value=tart], [value=warm]) span, .finder:has([value=tart]:checked, [value=warm]:checked) .choice:has([value=loose]) span { opacity: 0.4; border-style: dashed; }
 .finder-hint { display: none; margin: 12px 0 0; color: var(--muted); font-size: 15px; max-width: 46ch; }
-.finder:has([value=loose]:checked) .finder-hint { display: block; }
+.finder:has([value=loose]:checked, [value=tart]:checked, [value=warm]:checked) .finder-hint { display: block; }
 .choice input:focus-visible + span { outline: 3px solid var(--pine); outline-offset: 3px; }
 /* Squircle fallback (Safari, Firefox) clips elements, which would hide an outward outline: draw it inside. */
 .sq-clipped:focus-visible, .choice input:focus-visible + span.sq-clipped { outline-offset: -4px; }
@@ -173,9 +173,10 @@ p { margin: 0; text-wrap: pretty; }
 /* ---------- Compare table ---------- */
 .compare-scroll { overflow-x: auto; border-radius: var(--r); border: 1px solid var(--line); background: var(--paper); }
 .compare { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 760px; font-size: 16px; }
-.compare .compare-rowhead { width: 132px; }
+.compare .compare-rowhead { width: 150px; }
 .compare th, .compare td { padding: 18px 22px; text-align: left; vertical-align: top; line-height: 1.5; border-bottom: 1px solid var(--line); }
 .compare td { color: var(--ink); }
+.compare tbody td, .compare thead th { border-left: 1px solid var(--line); }
 .compare thead th { font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.2; vertical-align: bottom; padding-block: 26px 16px; border-bottom-color: var(--line-strong); }
 .compare tbody tr:nth-child(even) > * { background: var(--sage); }
 .compare tbody th { font: 500 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 22px; }
@@ -201,6 +202,12 @@ p { margin: 0; text-wrap: pretty; }
 .chapter .label { align-self: start; padding-top: 10px; }
 .chapter h3 { font-size: clamp(26px, 2.6vw, 34px); margin-bottom: 10px; }
 .chapter p { color: var(--muted); font-size: 18px; max-width: 58ch; }
+.vm { margin-top: clamp(48px, 6vw, 88px); max-width: 920px; padding: clamp(28px, 4vw, 56px); background: var(--moss); color: var(--oat); border-radius: calc(var(--r) * 1.6); }
+.vm-row { display: grid; grid-template-columns: minmax(90px, 160px) 1fr; gap: clamp(16px, 3vw, 48px); padding-block: clamp(20px, 2.6vw, 32px); }
+.vm-row + .vm-row { border-top: 1px solid rgba(238, 240, 227, 0.16); }
+.vm-h { margin: 0; padding-top: 10px; font: 500 12px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--honey); }
+.vm-text { margin: 0; font-family: var(--display); font-size: clamp(22px, 2.2vw, 30px); line-height: 1.38; letter-spacing: -0.01em; max-width: 40ch; }
+@media (max-width: 640px) { .vm-row { grid-template-columns: 1fr; gap: 8px; } .vm-h { padding-top: 0; } }
 .chapter-n { font-family: var(--display); font-size: clamp(52px, 6vw, 88px); line-height: 0.9; color: var(--pine); }
 @supports (animation-timeline: view()) {
   .chapter-n { animation: ink linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }

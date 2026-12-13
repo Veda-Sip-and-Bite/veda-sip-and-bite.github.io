@@ -57,14 +57,17 @@
   } else if (dock) dock.classList.add('is-shown');
 })();
 
-// Blend finder: loose leaf only comes as plain nettle, so it is mild and earthy.
+// Blend finder: loose leaf only comes as plain nettle (mild and earthy), and the tart and spiced
+// blends only come as infusion bags, so each answer switches off the choices that don't exist.
 (function () {
   var quiz = document.querySelector('#find .quiz');
   if (!quiz) return;
-  var loose = quiz.querySelector('[value=loose]'), mild = quiz.querySelector('[value=mild]');
+  var loose = quiz.querySelector('[value=loose]'), bags = quiz.querySelector('[value=bags]'), mild = quiz.querySelector('[value=mild]');
   function sync() {
-    quiz.querySelectorAll('[name=taste]').forEach(function (i) { if (i !== mild) i.disabled = loose.checked; });
     if (loose.checked) mild.checked = true;
+    quiz.querySelectorAll('[name=taste]').forEach(function (i) { if (i !== mild) i.disabled = loose.checked; });
+    loose.disabled = !mild.checked;
+    if (loose.disabled && loose.checked) bags.checked = true;
   }
   quiz.addEventListener('change', sync);
   sync();
