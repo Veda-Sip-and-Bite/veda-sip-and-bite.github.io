@@ -56,3 +56,22 @@
     }).observe(anchor);
   } else if (dock) dock.classList.add('is-shown');
 })();
+
+// Blend finder: loose leaf only comes as plain nettle, so it is mild and earthy.
+(function () {
+  var quiz = document.querySelector('#find .quiz');
+  if (!quiz) return;
+  var loose = quiz.querySelector('[value=loose]'), mild = quiz.querySelector('[value=mild]');
+  function sync() {
+    quiz.querySelectorAll('[name=taste]').forEach(function (i) { if (i !== mild) i.disabled = loose.checked; });
+    if (loose.checked) mild.checked = true;
+  }
+  quiz.addEventListener('change', sync);
+  sync();
+})();
+
+// Top offer bar: hide it once its end date has passed, even before the next rebuild.
+(function () {
+  var bar = document.querySelector('.announce[data-until]');
+  if (bar && Date.now() > Date.parse(bar.getAttribute('data-until'))) bar.hidden = true;
+})();
