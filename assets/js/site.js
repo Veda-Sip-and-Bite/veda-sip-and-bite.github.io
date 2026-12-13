@@ -1,0 +1,45 @@
+// Small progressive enhancements. Every page works without JavaScript.
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var conn = navigator.connection || {};
+  var slow = conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || '');
+
+  // Hero video: only after the page has loaded, and only when it won't cost the visitor
+  // (motion allowed, no data-saver, a fast connection). Otherwise the still image stays.
+  var video = document.getElementById('heroVideo');
+  if (video && video.dataset.src && !reduce && !slow) {
+    var start = function () {
+      video.addEventListener('playing', function () { video.classList.add('is-playing'); }, { once: true });
+      video.src = video.dataset.src;
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    };
+    var later = function () { ('requestIdleCallback' in window) ? requestIdleCallback(start, { timeout: 3000 }) : setTimeout(start, 1500); };
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+  }
+
+  // Section nav: mark the section in view, so the nav doubles as "where am I".
+  var links = document.querySelectorAll('.steps a[data-step]');
+  if (links.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    links.forEach(function (a) { byId[a.dataset.step] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.removeAttribute('aria-current'); });
+        var a = byId[e.target.id];
+        if (a) a.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(byId).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+  }
+
+  // Carousels: stop animating only while completely off screen (saves battery and keeps scrolling smooth).
+  if ('IntersectionObserver' in window) {
+    var mq = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.classList.toggle('is-offscreen', !e.isIntersecting); });
+    });
+    document.querySelectorAll('.review-marquee, .watch-marquee').forEach(function (m) { mq.observe(m); });
+  }
+})();
