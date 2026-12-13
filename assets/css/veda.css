@@ -110,6 +110,7 @@ p { margin: 0; text-wrap: pretty; }
 .hero .label { color: #e9ede4; }
 .hero .lede { color: #e9ede4; max-width: 44ch; }
 .hero h1 .line { display: block; }
+.hero-tag { margin: -6px 0 0; font-family: var(--display); font-style: italic; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.35; color: #f3e6c4; max-width: 34ch; text-wrap: balance; }
 .hero-in > * { animation: rise 1.2s var(--ease) both; }
 .hero-in > :nth-child(2) { animation-delay: 0.08s; } .hero-in > :nth-child(3) { animation-delay: 0.16s; } .hero-in > :nth-child(4) { animation-delay: 0.24s; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
