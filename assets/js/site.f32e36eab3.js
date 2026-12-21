@@ -84,5 +84,7 @@
 // Repeat visits: fingerprinted files load from the browser's cache (sw.js). Only on https, never on localhost tests.
 (function () {
   if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
+  // Not on team sites (staging, dev: noindex): their pages must not stay cached on a device after sign-out.
+  if (document.querySelector('meta[name="robots"][content*="noindex"]')) return;
   window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
 })();
