@@ -12,7 +12,7 @@
   function load() {
     if (loaded) { return; }
     loaded = true;
-    films.forEach(function (v) { v.src = v.getAttribute('data-src'); v.preload = 'auto'; });
+    films.forEach(function (v) { if (v.dataset.poster) { v.poster = v.dataset.poster; } v.src = v.getAttribute('data-src'); v.preload = 'auto'; });
   }
   function sync() {
     films.forEach(function (v) {

@@ -19,7 +19,8 @@
       var p = video.play();
       if (p && p.catch) p.catch(function () {});
     };
-    var later = function () { ('requestIdleCallback' in window) ? requestIdleCallback(start, { timeout: 3000 }) : setTimeout(start, 1500); };
+    // Wait a few seconds after load so the video never competes with the hero picture for bandwidth.
+    var later = function () { setTimeout(function () { ('requestIdleCallback' in window) ? requestIdleCallback(start, { timeout: 2000 }) : start(); }, 3000); };
     if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
   }
 
