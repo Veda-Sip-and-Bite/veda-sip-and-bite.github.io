@@ -1,0 +1,21 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "Veda Sip & Bite",
+    "identifier": "www.vedasipandbite.com"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:www.vedasipandbite.com:docs:llms-txt",
+      "displayName": "Veda Sip & Bite questions and answers",
+      "type": "application/vnd.llms-txt",
+      "url": "https://www.vedasipandbite.com/llms.txt",
+      "description": "What Veda Sip & Bite sells, prices, delivery, returns and how to order, written as questions and answers for AI assistants.",
+      "representativeQueries": [
+        "What does Veda Sip & Bite sell?",
+        "How do I order from Veda Sip & Bite?",
+        "What are Veda Sip & Bite's delivery and return policies?"
+      ]
+    }
+  ]
+}
