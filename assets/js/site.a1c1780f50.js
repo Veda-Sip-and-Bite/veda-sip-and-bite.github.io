@@ -2,8 +2,16 @@
 (function () {
   'use strict';
   // Width of the desktop scrollbar, so full-width carousels match the visible page (CSS 100vw includes it).
-  var setSbw = function () { document.documentElement.style.setProperty('--sbw', (window.innerWidth - document.documentElement.clientWidth) + 'px'); };
-  setSbw(); window.addEventListener('resize', setSbw);
+  // A ResizeObserver reports the page width after the browser's own layout, so measuring costs nothing
+  // (reading clientWidth while the page is still loading forced a full extra layout).
+  var root = document.documentElement;
+  var setSbw = function (width) { root.style.setProperty('--sbw', Math.max(0, window.innerWidth - width) + 'px'); };
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(function (entries) { setSbw(entries[0].contentRect.width); }).observe(root);
+  } else {
+    window.addEventListener('load', function () { setSbw(root.clientWidth); });
+    window.addEventListener('resize', function () { setSbw(root.clientWidth); });
+  }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var conn = navigator.connection || {};
   var slow = conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || '');
