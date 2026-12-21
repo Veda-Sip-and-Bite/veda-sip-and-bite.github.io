@@ -429,7 +429,7 @@ p { margin: 0; text-wrap: pretty; }
 .footer .disclaimer { grid-column: 1 / -1; max-width: 72ch; padding-top: 24px; border-top: 1px solid rgba(238, 240, 230, 0.16); }
 
 /* ---------- Phone: an order bar in the thumb zone, after the hero ----------
-   Shown by /assets/js/site.a1c1780f50.js once the hero has scrolled away (works in every browser, including Safari). */
+   Shown by /assets/js/site.28aabebbf0.js once the hero has scrolled away (works in every browser, including Safari). */
 .dock { display: none; }
 @media (max-width: 760px) {
   .dock { display: flex; position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 60;
