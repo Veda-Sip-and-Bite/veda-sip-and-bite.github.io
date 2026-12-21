@@ -343,6 +343,8 @@ p { margin: 0; text-wrap: pretty; }
 .cta .optin { border-top-color: rgba(238, 240, 227, 0.16); }
 .cta-in { display: grid; gap: 22px; justify-items: start; max-width: 760px; }
 .optin { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); width: 100%; }
+/* The opt-in button's label is long: let it wrap on the narrowest phones (280 px) instead of overflowing. */
+.optin .btn { white-space: normal; text-align: center; }
 
 /* ---------- Lead form (AWS host only) ---------- */
 .lead-form { display: grid; gap: 14px; width: 100%; max-width: 560px; }
