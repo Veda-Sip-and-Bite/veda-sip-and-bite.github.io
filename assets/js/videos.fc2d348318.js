@@ -58,3 +58,9 @@
     if (dialog) dialog.addEventListener('close', function () { big.controls = false; });
   }
 })();
+// Touch: hold the drifting row still from the first touch until shortly after the finger lifts.
+(function () {
+  var row = document.querySelector('.watch-marquee'); if (!row) return; var t;
+  row.addEventListener('touchstart', function () { clearTimeout(t); row.classList.add('is-held'); }, { passive: true });
+  row.addEventListener('touchend', function () { t = setTimeout(function () { row.classList.remove('is-held'); }, 1500); }, { passive: true });
+})();

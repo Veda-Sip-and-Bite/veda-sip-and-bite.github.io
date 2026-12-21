@@ -14,7 +14,8 @@
   if (video && video.dataset.src && !reduce && !slow) {
     var start = function () {
       video.addEventListener('playing', function () { video.classList.add('is-playing'); }, { once: true });
-      video.src = video.dataset.src;
+      // phones get a 540p copy (about 200 KB instead of 2 MB)
+      video.src = (window.innerWidth < 768 && video.dataset.srcSmall) || video.dataset.src;
       var p = video.play();
       if (p && p.catch) p.catch(function () {});
     };
@@ -77,4 +78,10 @@
 (function () {
   var bar = document.querySelector('.announce[data-until]');
   if (bar && Date.now() > Date.parse(bar.getAttribute('data-until'))) bar.hidden = true;
+})();
+
+// Repeat visits: fingerprinted files load from the browser's cache (sw.js). Only on https, never on localhost tests.
+(function () {
+  if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
+  window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
 })();
